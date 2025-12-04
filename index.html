@@ -1,60 +1,178 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Quarterly Earnings Presentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quarterly Earnings — Interactive Reveal.js Presentation</title>
 
-  <!-- RevealJS Core -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/white.css">
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+  <!-- Reveal.js from CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/theme/black.css" id="theme">
 
-  <!-- Plugins -->
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/markdown/markdown.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/math/math.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/notes/notes.js"></script>
+  <!-- Highlight.js for code syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/default.min.css">
 
   <style>
-    .big-number { font-size: 3rem; font-weight: bold; }
+    /* Custom simple styling */
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    .speaker-email { font-size: 0.9rem; opacity: 0.8; }
+
+    /* Responsive font size example (from your best practices) */
+    :root {
+      --r-main-font-size: calc(0.5vw + 0.5vh + 0.5vmin);
+    }
+    .reveal { font-size: var(--r-main-font-size); }
+
+    /* Responsive charts placeholder */
+    .chart { width: 100%; height: calc(100vh - 200px); }
   </style>
 </head>
-
 <body>
+
 <div class="reveal">
-<div class="slides">
+  <div class="slides">
 
-<!-- ======================================= -->
-<!-- INTRO SLIDE -->
-<!-- ======================================= -->
-<section>
-  <h1>Quarterly Earnings Report</h1>
-  <p>Prepared for Stakeholders</p>
-  <p style="font-size: 0.9rem;">Contact: <strong>23f2001233@ds.study.iitm.ac.in</strong></p>
+    <!-- Title slide (HTML) -->
+    <section>
+      <h1>Quarterly Earnings Report</h1>
+      <h3>Interactive briefing for stakeholders</h3>
+      <p class="speaker-email">Email: <strong>23f2001233@ds.study.iitm.ac.in</strong></p>
+      <p class="speaker-email">Contact: <a href="mailto:23f2001233@ds.study.iitm.ac.in">23f2001233@ds.study.iitm.ac.in</a></p>
+      <aside class="notes">
+        Speaker notes: Welcome the stakeholders, brief agenda, and mention that slides contain live visualizations and code snippets. Emphasize availability by email shown on-screen.
+      </aside>
+    </section>
 
-  <aside class="notes">
-    Welcome stakeholders. This presentation uses RevealJS to demonstrate modern, interactive reporting.
-  </aside>
-</section>
+    <!-- Markdown slide (uses data-markdown) -->
+    <section data-markdown>
+      <textarea data-template>
 
-<!-- ======================================= -->
-<!-- MARKDOWN SLIDE -->
-<!-- ======================================= -->
-<section data-markdown>
-<textarea data-template>
-## Quarterly Revenue (Markdown Slide)
+## Executive Summary (Markdown)
 
-- **Q1:** Strong performance  
-- **Q2:** Improved margins  
-- **Q3:** Expanded customer base  
-- **Q4:** Increased regional demand  
+- **Revenue:** Up 5% QoQ
+- **Net Income:** Up 12% YoY
+- **Key drivers:** Product A growth, cost optimization
 
----
+> This slide is written in **Markdown** — supports lists, bold/italic, and blockquotes.
 
-### Revenue Code Example
+      </textarea>
+      <aside class="notes">
+        Speaker notes: Walk through the bullets slowly. Use fragment animations on the following slide to reveal deeper points.
+      </aside>
+    </section>
 
-```python
-import pandas as pd
+    <!-- Slide with fragments (animated elements) -->
+    <section>
+      <h2>Key Drivers</h2>
+      <ul>
+        <li class="fragment">Increased adoption of Product A</li>
+        <li class="fragment">Operational efficiency in Q3</li>
+        <li class="fragment">Favorable FX movement</li>
+      </ul>
+      <aside class="notes">
+        Speaker notes: Reveal each driver in sequence using the keyboard or clicker to emphasize importance.
+      </aside>
+    </section>
 
-df = pd.read_csv("revenue.csv")
-print(df.describe())
+    <!-- Slide with code sample (syntax highlighting) -->
+    <section>
+      <h2>Data transformation (example)</h2>
+      <pre><code class="language-python"># Example: simple revenue growth calc
+import json
+
+def revenue_growth(prev, curr):
+    return (curr - prev) / prev * 100
+
+prev = 950_000
+curr = 1_000_000
+print(f"Revenue growth: {revenue_growth(prev, curr):.2f}%")
+</code></pre>
+      <aside class="notes">
+        Speaker notes: Explain that this is a simplified snippet used in our ETL validation pipeline to compute QoQ growth.
+      </aside>
+    </section>
+
+    <!-- Slide with math (MathJax) -->
+    <section>
+      <h2>Finance — NPV Example</h2>
+      <p>Net Present Value (NPV):</p>
+      <p class="fragment" data-fragment-index="1">\(\mathrm{NPV} = \sum_{t=0}^{T} \dfrac{C_t}{(1+r)^t}\)</p>
+      <p class="fragment" data-fragment-index="2">Where:</p>
+      <ul>
+        <li class="fragment">\(C_t\): cash flow at time \(t\)</li>
+        <li class="fragment">\(r\): discount rate</li>
+      </ul>
+      <aside class="notes">
+        Speaker notes: Use this formula to justify project valuation assumptions. Optionally show a small live calculation from data on the next slide.
+      </aside>
+    </section>
+
+    <!-- Slide simulating a small visualization placeholder -->
+    <section>
+      <h2>Revenue — Trend (placeholder chart)</h2>
+      <div class="chart">
+        <!-- In a real project you'd hook this div to D3/Chart.js and load data/analysis.json -->
+        <p>Chart area — wire up your visualization in js/visualizations.js using the data/analysis.json file.</p>
+      </div>
+      <aside class="notes">
+        Speaker notes: Mention interactivity — hover to see tooltips, click to highlight business units.
+      </aside>
+    </section>
+
+    <!-- Slide that shows deployment instructions (short) -->
+    <section>
+      <h2>Publish & Cache</h2>
+      <ol>
+        <li>Push to GitHub repo (e.g., <code>quarterly-earnings-presentation</code>).</li>
+        <li>Enable GitHub Pages from the repository settings or publish the <code>gh-pages</code> branch.</li>
+        <li>Access the site at <code>https://[USER].github.io/[REPO]/</code> and append <code>?v=1</code> to refresh cached content.\li>
+      </ol>
+      <aside class="notes">
+        Speaker notes: Walk stakeholders through where the live deck will live and how to refresh the browser cache.
+      </aside>
+    </section>
+
+    <!-- Closing slide with contact -->
+    <section>
+      <h2>Questions?</h2>
+      <p>Contact: <a href="mailto:23f2001233@ds.study.iitm.ac.in">23f2001233@ds.study.iitm.ac.in</a></p>
+      <aside class="notes">
+        Speaker notes: Invite questions and provide next steps: share the slide deck PDF and team follow-up items.
+      </aside>
+    </section>
+
+  </div>
+</div>
+
+<!-- Reveal.js and plugins -->
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/plugin/markdown/markdown.esm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/plugin/notes/notes.esm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/plugin/highlight/highlight.esm.js"></script>
+
+<!-- Highlight.js runtime (for a11y of code highlighting) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+
+<!-- MathJax (for equations) -->
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)'], ['\\[', '\\]']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<script>
+  // Initialize Reveal
+  const deck = new Reveal({
+    hash: true,
+    plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
+  });
+  deck.initialize();
+
+  // Initialize highlight.js for any code that didn't auto-run
+  if (window.hljs) window.hljs.highlightAll();
+</script>
+
+</body>
+</html>
